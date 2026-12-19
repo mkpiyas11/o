@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#02040a">
+<title>GUILD GLORY — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,Arial,sans-serif}
+html,body{min-height:100%;width:100%}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px;color:#ffffff;
+background:radial-gradient(ellipse at 12% 8%,rgba(112,179,255,.16),transparent 38%),radial-gradient(ellipse at 90% 12%,rgba(31,94,255,.19),transparent 38%),linear-gradient(145deg,#0b0e17,#0f1625 54%,#0a0d15)}
+.layout{width:min(100%,900px);display:flex;align-items:center;justify-content:center;gap:26px}
+.card{width:100%;max-width:385px;padding:34px 30px 27px;border:1px solid rgba(31,94,255,.8);border-radius:29px;background:linear-gradient(145deg,rgba(16,25,44,.97),rgba(12,16,26,.98));box-shadow:0 24px 70px rgba(0,0,0,.4),0 0 28px rgba(31,94,255,.08);backdrop-filter:blur(18px)}
+.logo-row{display:flex;align-items:center;gap:14px;margin-bottom:29px}
+.logo-box{width:72px;height:72px;flex:0 0 72px;border-radius:17px;overflow:hidden;background:#000000;border:1px solid rgba(255,255,255,.25);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.logo-box img{width:100%;height:100%;object-fit:contain;display:block}
+.brand-name{font-family:Orbitron,Inter,sans-serif;font-size:25px;font-weight:900;letter-spacing:1px;line-height:1.35;color:#ffffff}
+.brand-sub{margin-top:5px;color:#6699ff;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.field{position:relative;margin:0 0 25px}
+.field i{position:absolute;left:17px;top:50%;transform:translateY(-50%);color:#d3d9e3;font-size:16px}
+.field input{width:100%;height:66px;padding:0 17px 0 49px;border-radius:15px;border:1px solid rgba(112,179,255,.2);outline:none;background:rgba(9,11,17,.76);color:#ffffff;font-size:17px;letter-spacing:1px;transition:.2s}
+.field input::placeholder{color:#9daac1;letter-spacing:0}
+.field input:focus{border-color:#70b3ff;box-shadow:0 0 0 3px rgba(112,179,255,.12)}
+.btn{width:100%;height:70px;border:1px solid rgba(255,255,255,.6);border-radius:16px;background:linear-gradient(110deg,#ffffff,#ffffff);color:#0f1524;font-size:15px;font-weight:900;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.2);transition:transform .2s,filter .2s}
+.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.btn:disabled{opacity:.7;cursor:wait;transform:none}
+.err{min-height:19px;margin:-13px 0 12px;text-align:center;color:#1f5eff;font-size:12px;font-weight:700}
+.foot{margin-top:26px;padding-top:18px;border-top:1px solid rgba(102,153,255,.18);text-align:center;color:#d3d9e3;font-size:10px;font-weight:800;letter-spacing:2px}
+.support{max-width:260px;color:#70b3ff;font-size:17px;line-height:1.6}
+.support a{color:inherit;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:650px){body{padding:18px}.layout{display:block}.card{margin:0 auto}.support{display:none}}
+@media(max-width:390px){.card{padding:29px 22px 24px}.brand-name{font-size:21px}.logo-box{width:64px;height:64px;flex-basis:64px}}
+</style>
+<style id="bwb-theme">/* Black · White · Blue theme */
+:root{--bg:#02040a;--blue:#1f5eff;--blue2:#3381ff;--blue3:#70b3ff}
+html,body{background:radial-gradient(ellipse 60% 45% at 10% 0%,rgba(31,94,255,.34),transparent 70%),radial-gradient(ellipse 45% 40% at 94% 8%,rgba(112,179,255,.16),transparent 70%),radial-gradient(ellipse 70% 45% at 50% 112%,rgba(31,94,255,.24),transparent 70%),linear-gradient(165deg,#02040a 0%,#061126 48%,#010208 100%) !important;background-attachment:fixed !important;color:#fff}
+::selection{background:#1f5eff;color:#fff}
+::-webkit-scrollbar-thumb{background:#1f5eff}
+.btn-gold,.lg-btn,.launch-btn,.btn-restart,.notice-btn,.btn.primary,.btn-violet{background:linear-gradient(110deg,#1f5eff 0%,#3381ff 60%,#70b3ff 100%) !important;color:#ffffff !important;border:0 !important;box-shadow:0 10px 30px rgba(31,94,255,.38),inset 0 1px 0 rgba(255,255,255,.28) !important}
+.btn-gold:hover,.lg-btn:hover,.launch-btn:hover{filter:brightness(1.12)}
+.nav-btn.active{background:linear-gradient(135deg,rgba(31,94,255,.55),rgba(51,129,255,.22)) !important;color:#fff !important;border-color:#3381ff !important}
+</style>
+<style id="login-anim">
+@keyframes lgCardIn{from{opacity:0;transform:translateY(30px) scale(.95);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@keyframes lgFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes lgOrb1{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(70px,50px,0) scale(1.15)}}
+@keyframes lgOrb2{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-80px,-40px,0) scale(1.2)}}
+@keyframes lgRing{to{transform:rotate(360deg)}}
+@keyframes lgShimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes lgBorder{0%,100%{box-shadow:0 24px 70px rgba(0,0,0,.4),0 0 24px rgba(31,94,255,.12)}50%{box-shadow:0 24px 70px rgba(0,0,0,.4),0 0 46px rgba(51,129,255,.34)}}
+@keyframes lgSweep{0%{left:-60%}55%,100%{left:130%}}
+@keyframes lgRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes lgShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+@keyframes lgPart{0%{transform:translate3d(0,0,0);opacity:0}15%{opacity:.8}100%{transform:translate3d(var(--dx),-105vh,0);opacity:0}}
+.bg-fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.bg-fx .orb{position:absolute;border-radius:50%;filter:blur(70px);will-change:transform}
+.bg-fx .o1{width:340px;height:340px;left:-80px;top:-60px;background:rgba(31,94,255,.42);animation:lgOrb1 14s ease-in-out infinite}
+.bg-fx .o2{width:380px;height:380px;right:-100px;bottom:-90px;background:rgba(112,179,255,.28);animation:lgOrb2 17s ease-in-out infinite}
+.bg-fx .p{position:absolute;bottom:-12px;width:5px;height:5px;border-radius:50%;background:#70b3ff;box-shadow:0 0 10px #70b3ff;opacity:0;animation:lgPart linear infinite}
+.layout{position:relative;z-index:1}
+.card{animation:lgCardIn .8s cubic-bezier(.2,.8,.2,1) both,lgBorder 4.5s ease-in-out 1s infinite}
+.logo-box{position:relative;overflow:visible!important;animation:lgFloat 4s ease-in-out infinite}
+.logo-box img{border-radius:16px}
+.logo-box::before{content:"";position:absolute;inset:-5px;border-radius:21px;border:2px solid transparent;border-top-color:#70b3ff;border-right-color:rgba(51,129,255,.6);animation:lgRing 3s linear infinite;pointer-events:none}
+.logo-row{animation:lgRise .7s .15s both}
+.brand-name{background:linear-gradient(100deg,#fff 30%,#70b3ff 50%,#fff 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:lgShimmer 4.5s linear infinite}
+.field{animation:lgRise .6s .3s both}
+.err{animation:lgRise .6s .4s both}
+.btn{position:relative;overflow:hidden;animation:lgRise .6s .45s both}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,rgba(51,129,255,.35),transparent);animation:lgSweep 3.4s ease-in-out infinite;pointer-events:none}
+.btn:not(:disabled):hover{transform:translateY(-2px) scale(1.01)}
+.btn:not(:disabled):active{transform:scale(.97)}
+.field i{transition:color .25s,transform .25s}
+.field:focus-within i{color:#70b3ff;transform:translateY(-50%) scale(1.15)}
+.field input{transition:border-color .25s,box-shadow .25s,background .25s}
+.field input:focus{background:rgba(14,22,40,.9)}
+.foot{animation:lgRise .6s .55s both}
+.support{animation:lgRise .8s .6s both}
+.err:not(:empty){animation:lgShake .4s}
+@property --lgA{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes lgSpin{to{--lgA:360deg}}
+@keyframes lgTitle{0%,100%{letter-spacing:1px}50%{letter-spacing:2.4px}}
+@keyframes lgDot{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+.card{position:relative}
+.card::before{content:"";position:absolute;inset:-2px;border-radius:31px;padding:2px;pointer-events:none;background:conic-gradient(from var(--lgA),transparent 0 62%,#3381ff 78%,#ffffff 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:lgSpin 3.6s linear infinite}
+.brand-name{animation:lgShimmer 4.5s linear infinite,lgTitle 5s ease-in-out infinite}
+.brand-sub{position:relative;padding-left:14px}
+.brand-sub::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#70b3ff;box-shadow:0 0 10px #70b3ff;animation:lgDot 1.6s ease-in-out infinite}
+.field input:focus{box-shadow:0 0 0 3px rgba(112,179,255,.18),0 0 22px rgba(51,129,255,.35)}
+</style>
+<script id="img-loader">
+/* ছবি লোডার: images.json বা images.txt থেকে ছবির লিংক নিয়ে সব লোগো/ছবির জায়গায় বসায়।
+   images.json  → {"logo":"https://.../logo.jpg"}   (অথবা শুধু ["https://..."])
+   images.txt   → https://.../logo.jpg   (লিংক আলাদা করতে স্পেস, নতুন লাইন বা ;; ব্যবহার করুন; প্রথম লিংকই লোগো)
+   ফাইল দুটো সাইটের মূল ফোল্ডারে (index.html যেখানে আছে) রাখুন। */
+(function(){
+  var LOGO_RE=/_logo\.(?:jpe?g|png|webp|gif|svg)/i, urls={};
+  function parse(text,isJson){
+    var out={};
+    if(isJson){
+      try{var j=JSON.parse(text);
+        if(typeof j==="string")out.logo=j;
+        else if(Array.isArray(j))out.logo=j[0];
+        else if(j&&typeof j==="object")out=j;
+      }catch(e){}
+    }else{
+      var parts=text.split(/;;|\s+/).filter(Boolean);
+      parts.forEach(function(p,i){
+        var m=p.match(/^([A-Za-z_]+)=(.+)$/);
+        if(m&&!/^[a-z]+:\/\//i.test(p))out[m[1]]=m[2];
+        else if(/^(https?:|data:|\/)/i.test(p)&&!out.logo)out.logo=p;
+      });
+    }
+    return out;
+  }
+  function apply(root){
+    var u=urls.logo||urls.image||urls.url; if(!u)return;
+    var list=(root&&root.querySelectorAll)?root.querySelectorAll("img"):[];
+    if(root&&root.tagName==="IMG")list=[root];
+    for(var i=0;i<list.length;i++){
+      var im=list[i], s=im.getAttribute("src")||"";
+      if(im.dataset.imgDone)continue;
+      if(LOGO_RE.test(s)||im.hasAttribute("data-img")){
+        var k=im.getAttribute("data-img")||"logo";
+        var target=urls[k]||u;
+        if(s!==target){im.src=target;}
+        im.dataset.imgDone="1";
+      }
+    }
+  }
+  function load(){
+    fetch("/images.json",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.text();})
+      .then(function(t){return parse(t,true);})
+      .catch(function(){
+        return fetch("/images.txt",{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.text();})
+          .then(function(t){return parse(t,false);});
+      })
+      .then(function(o){urls=o||{};apply(document);})
+      .catch(function(){});
+  }
+  new MutationObserver(function(ms){
+    if(!urls.logo&&!urls.image&&!urls.url)return;
+    ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)apply(n);});});
+  }).observe(document.documentElement,{childList:true,subtree:true});
+  load();
+})();
+</script>
+
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><span class="p" style="left:33%;--dx:-22px;animation-duration:10s;animation-delay:11s"></span><span class="p" style="left:53%;--dx:1px;animation-duration:11s;animation-delay:1s"></span><span class="p" style="left:11%;--dx:-58px;animation-duration:15s;animation-delay:8s"></span><span class="p" style="left:40%;--dx:42px;animation-duration:9s;animation-delay:3s"></span><span class="p" style="left:69%;--dx:8px;animation-duration:14s;animation-delay:4s"></span><span class="p" style="left:25%;--dx:45px;animation-duration:10s;animation-delay:4s"></span><span class="p" style="left:30%;--dx:60px;animation-duration:9s;animation-delay:10s"></span><span class="p" style="left:36%;--dx:42px;animation-duration:13s;animation-delay:3s"></span><span class="p" style="left:24%;--dx:-21px;animation-duration:13s;animation-delay:10s"></span><span class="p" style="left:96%;--dx:49px;animation-duration:14s;animation-delay:1s"></span><span class="p" style="left:80%;--dx:-17px;animation-duration:15s;animation-delay:8s"></span><span class="p" style="left:34%;--dx:-38px;animation-duration:12s;animation-delay:7s"></span><span class="p" style="left:38%;--dx:-49px;animation-duration:17s;animation-delay:4s"></span><span class="p" style="left:3%;--dx:56px;animation-duration:13s;animation-delay:9s"></span></div>
+<main class="layout">
+<section class="card" aria-label="GUILD GLORY login">
+  <div class="logo-row">
+    <div class="logo-box"><img src="/assets/PIYASBOT_logo.jpg" data-img="logo" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='/logo'}" alt="PIYASBOT logo"></div>
+    <div><div class="brand-name">Guild <br>GLORY</div><div class="brand-sub">BOT CONTROL PANEL</div></div>
+  </div>
+  <form id="login-form">
+    <div class="field"><i class="fa-solid fa-lock" aria-hidden="true"></i>
+      <input id="password" type="password" placeholder="Enter Password" autocomplete="current-password" required autofocus>
+    </div>
+    <div id="err" class="err" role="alert" aria-live="polite"></div>
+    <button class="btn" type="submit" id="submit-btn"><i class="fa-solid fa-right-to-bracket"></i>&nbsp; LOGIN</button>
+  </form>
+  <div class="foot">GUILD GLORY SYSTEM</div>
+</section>
+</main>
+<script>
+document.getElementById("login-form").addEventListener("submit", async function(event){
+  event.preventDefault();
+  const password=document.getElementById("password").value;
+  const error=document.getElementById("err");
+  const button=document.getElementById("submit-btn");
+  error.textContent="";
+  button.disabled=true;
+  button.textContent="PLEASE WAIT...";
+  try{
+    const response=await fetch("/api/admin/login",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({password})
+    });
+    const data=await response.json();
+    if(data.ok){ location.href="/dashboard"; return; }
+    error.textContent=data.error||"Incorrect password";
+  }catch(e){ error.textContent="Connection error. Please try again."; }
+  button.disabled=false;
+  button.innerHTML='<i class="fa-solid fa-right-to-bracket"></i>&nbsp; LOGIN';
+});
+</script>
+<!-- GREEN-ACCENT -->
+<style id="green-accent">
+:root{--g1:#2ecc71;--g2:#7ee2a8}
+::selection{background:#2ecc71;color:#04110a}
+::-webkit-scrollbar-thumb{background:linear-gradient(#7ee2a8,#2ecc71)!important}
+input:focus,select:focus,textarea:focus{border-color:#2ecc71!important;box-shadow:0 0 0 3px rgba(46,204,113,.16)!important}
+.brand-sub,.logo-text span,.brand span,.logo span{color:#2ecc71!important}
+.card,.panel,.box,.stat-card,.glass{border-color:rgba(46,204,113,.28)!important}
+.nav-btn.active{border-color:#2ecc71!important;box-shadow:0 0 14px rgba(46,204,113,.2)}
+.status-dot,.live-dot,.dot.on,.online{background:#2ecc71!important;box-shadow:0 0 8px #2ecc71!important}
+</style>
+<!-- /GREEN-ACCENT -->
+<!-- TG-FLOAT -->
+<style id="tg-float-css">
+.tg-float{position:fixed;right:20px;bottom:90px;z-index:2147483000;display:flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;background:linear-gradient(135deg,#0b1a14,#10241b);border:1px solid rgba(46,204,113,.55);color:#eafff3;text-decoration:none;font:700 13px/1.1 Inter,Arial,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 18px rgba(46,204,113,.18);transition:transform .2s,box-shadow .2s}
+.tg-float:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 26px rgba(46,204,113,.38)}
+.tg-float .tg-ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#27a7e7;flex:none;box-shadow:0 0 0 3px rgba(46,204,113,.25)}
+.tg-float .tg-ic svg{width:22px;height:22px;fill:#fff;margin-right:2px}
+.tg-float small{display:block;margin-top:3px;font-size:10px;font-weight:500;color:#7ee2a8}
+@media(max-width:520px){.tg-float{right:12px;bottom:90px;padding:6px}.tg-float .tg-tx{display:none}}
+</style>
+<a class="tg-float" href="https://t.me/+791qr2WOops5ZDg1" target="_blank" rel="noopener noreferrer" aria-label="Open Telegram"><span class="tg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 3.2 18.4 20c-.2 1.2-.9 1.5-1.8.9l-5-3.7-2.4 2.3c-.3.3-.6.6-1.2.6l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.6 13.6.7 12c-1.1-.3-1.1-1.1.2-1.6L20 3c.9-.3 1.7.2 1.6.2z"/></svg></span><span class="tg-tx">Telegram<small>Chat with us</small></span></a>
+<!-- /TG-FLOAT -->
+</body>
+</html>
