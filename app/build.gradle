@@ -1,0 +1,56 @@
+plugins {
+    id 'com.android.application'
+    id 'com.chaquo.python'
+}
+
+android {
+    namespace 'com.piyasbot.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.piyasbot.app"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        ndk {
+            abiFilters "arm64-v8a", "armeabi-v7a"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+chaquopy {
+    defaultConfig {
+        version "3.11"
+        pip {
+            install "aiohttp>=3.9.0"
+            install "httpx>=0.25.0"
+            install "requests>=2.31.0"
+            install "pycryptodome>=3.20.0"
+            install "protobuf>=3.20.3"
+            install "protobuf-decoder>=0.2.0"
+            install "bbpb>=1.0.0"
+            install "urllib3>=2.0.0"
+            install "colorama>=0.4.6"
+            install "google-play-scraper>=1.2.4"
+        }
+    }
+}
+
+dependencies {
+    implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.22"))
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.webkit:webkit:1.11.0'
+}
